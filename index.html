@@ -7,7 +7,7 @@
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230033A0'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='50' font-weight='bold' fill='%23FFFFFF' text-anchor='middle'%3EN%3C/text%3E%3Cpath d='M70 30 L78 46 L62 50 L70 70 L38 50 L54 46 L46 30 Z' fill='%23FFD100' /%3E%3C/svg%3E" type="image/svg+xml" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -214,12 +214,153 @@
     @media(max-width:860px){.app-wrapper{flex-direction:column;}.sidebar-panel{position:fixed;top:0;left:0;width:100%!important;height:100vh;border-radius:0;z-index:999;transform:translateX(-100%);transition:transform .35s ease;box-shadow:0 0 40px rgba(0,0,0,0.2);}.sidebar-panel.open{transform:translateX(0);width:100%!important;}.top-bar{flex-direction:column;align-items:stretch;border-radius:24px;}.user-info{flex-wrap:wrap;}.metric-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}.metric-value{font-size:24px;}.combo-container{flex-direction:column;}.last-hour-notes{border-right:none;padding-right:0;border-bottom:2px solid rgba(0,0,0,0.06);padding-bottom:12px;}.charts-row{grid-template-columns:1fr;}}
     @media(max-width:480px){body{padding:12px;}.login-container{margin:40px auto;padding:24px 16px;}.card{padding:16px;}.modal-content{padding:20px;}.hour-detail-grid{grid-template-columns:1fr;}.top-bar{padding:10px;}.metric-grid{grid-template-columns:1fr 1fr;}}
     @media(orientation:landscape)and(max-height:500px){.login-container{margin:20px auto;padding:20px;}.top-bar{padding:8px 14px;}.metric-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}.metric-card{padding:10px;}.metric-value{font-size:20px;}}
+
+    /* ============================================================
+       TEMAS  (o tema "Padrão" é o visual original, sem overrides)
+       ============================================================ */
+    .theme-pick-btn{cursor:pointer;font-size:24px;background:transparent;border:none;color:var(--text);transition:.2s;}
+    .theme-pick-btn:hover{transform:scale(1.12) rotate(-8deg);}
+    .login-container{position:relative;}
+    .login-theme-btn{position:absolute;top:14px;right:16px;}
+    #themeModal .modal-content{position:relative;max-width:440px;}
+    .theme-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+    .theme-option{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:2px solid var(--glass-border);background:var(--bg-start);color:var(--text);cursor:pointer;text-align:left;font-family:inherit;transition:border-color .2s,transform .15s,box-shadow .2s;width:100%;}
+    .theme-option:hover{transform:translateX(3px);border-color:var(--primary-light);}
+    .theme-option.active{border-color:var(--primary);box-shadow:0 0 0 3px rgba(128,128,128,.15);}
+    .theme-swatch{display:flex;flex-shrink:0;border-radius:10px;overflow:hidden;width:54px;height:34px;border:1px solid rgba(128,128,128,.35);}
+    .theme-swatch i{flex:1;display:block;}
+    .theme-option .t-name{font-weight:700;font-size:14px;}
+    .theme-option .t-desc{font-size:11px;color:var(--text-muted);margin-top:2px;}
+    .theme-option .t-check{margin-left:auto;font-weight:800;color:var(--primary);opacity:0;}
+    .theme-option.active .t-check{opacity:1;}
+
+    /* ---------- SAP (Horizon / Belize) ---------- */
+    body[data-theme^="sap-"]{animation:none;background:linear-gradient(180deg,var(--bg-start),var(--bg-end));background-size:100% 100%;}
+    body[data-theme^="sap-"] .card,
+    body[data-theme^="sap-"] .metric-card,
+    body[data-theme^="sap-"] .kpi-box,
+    body[data-theme^="sap-"] .sidebar-panel,
+    body[data-theme^="sap-"] .login-container,
+    body[data-theme^="sap-"] .modal-content{backdrop-filter:none;}
+    body[data-theme^="sap-"] .metric-card,
+    body[data-theme^="sap-"] .kpi-box{border-radius:12px;}
+    body[data-theme^="sap-"] .btn,
+    body[data-theme^="sap-"] .btn-sidebar,
+    body[data-theme^="sap-"] .btn-logout,
+    body[data-theme^="sap-"] .filter-bar input,
+    body[data-theme^="sap-"] .filter-bar select,
+    body[data-theme^="sap-"] .filter-bar .btn-clear-data,
+    body[data-theme^="sap-"] .login-container input,
+    body[data-theme^="sap-"] .login-container .btn,
+    body[data-theme^="sap-"] .supervisor-settings input,
+    body[data-theme^="sap-"] .badge{border-radius:8px;}
+    body[data-theme^="sap-"] .btn:hover{box-shadow:none;}
+    body[data-theme^="sap-"] .top-bar{
+      --text:#ffffff;--text-muted:#c5d0db;--glass-border:rgba(255,255,255,.18);
+      background:var(--shell);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25);backdrop-filter:none;
+    }
+    body[data-theme^="sap-"] .top-bar .btn-sidebar{background:rgba(255,255,255,.12);color:#fff;}
+    body[data-theme^="sap-"] .top-bar .btn-sidebar:hover{background:var(--primary);}
+    body[data-theme^="sap-"] .top-bar .btn-logout{color:#fff;border-color:rgba(255,255,255,.3);}
+    body[data-theme^="sap-"] .modal-content h2{color:var(--text);}
+
+    body[data-theme="sap-signature"]{
+      --primary:#0070f2;--primary-light:#4aa3ff;--primary-dark:#0057d2;--secondary:#188918;--accent:#e9730c;
+      --bg-start:#f5f6f7;--bg-end:#e7ebef;--card-bg:#ffffff;--glass-border:#d9d9d9;
+      --text:#1d2d3e;--text-muted:#556b82;--shadow:0 0 0 1px rgba(85,107,129,.18),0 2px 8px rgba(85,107,129,.22);
+      --radius:12px;--shell:#1d2d3e;
+    }
+    body[data-theme="sap-evening"]{
+      --primary:#0070f2;--primary-light:#4aa3ff;--primary-dark:#0057d2;--secondary:#36a41d;--accent:#f58b00;
+      --bg-start:#12171c;--bg-end:#0d1217;--card-bg:#1d232a;--glass-border:rgba(255,255,255,.12);
+      --text:#eaecee;--text-muted:#9aa7b4;--shadow:0 2px 10px rgba(0,0,0,.5);
+      --radius:12px;--shell:#232a31;
+    }
+    body[data-theme="sap-belize"]{
+      --primary:#427cac;--primary-light:#5b9bd0;--primary-dark:#2f5f87;--secondary:#107e3e;--accent:#e9730c;
+      --bg-start:#f7f7f7;--bg-end:#e6ebf0;--card-bg:#ffffff;--glass-border:#d9d9d9;
+      --text:#32363a;--text-muted:#6a6d70;--shadow:0 1px 4px rgba(0,0,0,.18);
+      --radius:8px;--shell:#3f5161;
+    }
+    body[data-theme="sap-belize"] .metric-card,
+    body[data-theme="sap-belize"] .kpi-box{border-radius:8px;}
+    body[data-theme="sap-belize"] .top-bar{border-radius:6px;}
+
+    /* ---------- ARISE (Solo Leveling) ---------- */
+    body[data-theme="arise"]{
+      --primary:#7c3aed;--primary-light:#a78bfa;--primary-dark:#5b21b6;--secondary:#38bdf8;--accent:#c084fc;
+      --bg-start:#0a0618;--bg-end:#120a2a;--card-bg:rgba(15,9,34,.88);--glass-border:rgba(139,92,246,.30);
+      --text:#ece8ff;--text-muted:#9d94cf;--shadow:0 0 24px rgba(124,58,237,.22),0 10px 30px rgba(0,0,0,.6);
+      --radius:12px;
+      background:linear-gradient(-45deg,#04020c,#0c0622,#150a33,#070416);background-size:400% 400%;
+    }
+    body[data-theme="arise"]::before{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:
+        radial-gradient(ellipse at 15% 110%,rgba(124,58,237,.35),transparent 55%),
+        radial-gradient(ellipse at 90% -10%,rgba(56,189,248,.18),transparent 50%);
+      animation:ariseAura 7s ease-in-out infinite alternate;
+    }
+    @keyframes ariseAura{from{opacity:.55}to{opacity:1}}
+    body[data-theme="arise"] .card,
+    body[data-theme="arise"] .metric-card,
+    body[data-theme="arise"] .kpi-box,
+    body[data-theme="arise"] .sidebar-panel,
+    body[data-theme="arise"] .login-container,
+    body[data-theme="arise"] .modal-content,
+    body[data-theme="arise"] .top-bar{border:1px solid var(--glass-border);box-shadow:var(--shadow),inset 0 0 22px rgba(124,58,237,.08);}
+    body[data-theme="arise"] .top-bar{border-radius:14px;}
+    body[data-theme="arise"] .card:hover,
+    body[data-theme="arise"] .metric-card:hover{box-shadow:0 0 30px rgba(124,58,237,.45),inset 0 0 24px rgba(124,58,237,.12);border-color:rgba(167,139,250,.6);}
+    body[data-theme="arise"] .metric-card,
+    body[data-theme="arise"] .kpi-box{border-radius:12px;}
+    body[data-theme="arise"] .btn,
+    body[data-theme="arise"] .btn-sidebar,
+    body[data-theme="arise"] .btn-logout,
+    body[data-theme="arise"] .filter-bar input,
+    body[data-theme="arise"] .filter-bar select,
+    body[data-theme="arise"] .login-container input,
+    body[data-theme="arise"] .login-container .btn,
+    body[data-theme="arise"] .supervisor-settings input{border-radius:8px;}
+    body[data-theme="arise"] .btn,
+    body[data-theme="arise"] .login-container .btn{background:linear-gradient(135deg,#7c3aed,#5b21b6);box-shadow:0 0 14px rgba(124,58,237,.5);letter-spacing:.4px;}
+    body[data-theme="arise"] .btn:hover,
+    body[data-theme="arise"] .login-container .btn:hover{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 0 22px rgba(139,92,246,.8);}
+    body[data-theme="arise"] .fab{background:linear-gradient(135deg,#7c3aed,#38bdf8);box-shadow:0 0 26px rgba(124,58,237,.7);}
+    body[data-theme="arise"] .login-container h2,
+    body[data-theme="arise"] .sidebar-header h3,
+    body[data-theme="arise"] .modal-content h2{font-family:'Orbitron','Inter',sans-serif;letter-spacing:1px;}
+    body[data-theme="arise"] .login-container h2{font-size:26px;filter:drop-shadow(0 0 10px rgba(124,58,237,.8));}
+    body[data-theme="arise"] .modal-content h2{color:var(--primary-light);text-shadow:0 0 12px rgba(124,58,237,.8);}
+    body[data-theme="arise"] .metric-value,
+    body[data-theme="arise"] .kpi-box .kpi-value{text-shadow:0 0 14px rgba(124,58,237,.75);}
+    body[data-theme="arise"] .metric-label,
+    body[data-theme="arise"] .kpi-box .kpi-title{color:var(--primary-light);}
+    body[data-theme="arise"] .progress-fill,
+    body[data-theme="arise"] .quality-details .progress-bar .fill{box-shadow:0 0 10px rgba(124,58,237,.8);}
+    body[data-theme="arise"] .progress-bar,
+    body[data-theme="arise"] .kpi-box .kpi-bar,
+    body[data-theme="arise"] .hora-bar{background:rgba(167,139,250,.14);}
+    body[data-theme="arise"] .quality-details .progress-bar{background:rgba(167,139,250,.14);}
+    body[data-theme="arise"] .last-hour-notes{border-right-color:rgba(167,139,250,.25);}
+    body[data-theme="arise"] .last-hour-values .divider{color:rgba(167,139,250,.4);}
+    body[data-theme="arise"] .clickable-name{color:var(--primary-light);}
+    body[data-theme="arise"] .btn-logout:hover{background:rgba(220,38,38,.2);color:#fca5a5;border-color:rgba(248,113,113,.5);}
+
+    .arise-flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:3000;pointer-events:none;opacity:0;
+      background:radial-gradient(circle,rgba(124,58,237,.4),rgba(5,3,13,.96) 70%);animation:ariseFlash 1.9s ease forwards;}
+    .arise-flash span{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(36px,13vw,120px);color:#efe6ff;
+      text-shadow:0 0 18px #7c3aed,0 0 60px #7c3aed,0 0 110px #38bdf8;animation:ariseText 1.9s ease forwards;}
+    @keyframes ariseFlash{0%{opacity:0}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+    @keyframes ariseText{0%{letter-spacing:.9em;filter:blur(14px);opacity:0}35%{letter-spacing:.3em;filter:blur(0);opacity:1}100%{letter-spacing:.38em}}
+    @media(prefers-reduced-motion:reduce){.arise-flash{display:none}body[data-theme="arise"]::before{animation:none}}
   </style>
 </head>
 <body>
 
   <!-- LOGIN -->
   <div id="loginContainer" class="login-container">
+    <button class="theme-pick-btn login-theme-btn" title="Trocar tema" aria-label="Trocar tema">🎨</button>
     <h2>⚡ Neoenergia Brasília</h2>
     <p class="sub">Gestão de Produtividade + Monitorias</p>
     <div><input type="text" id="matricula" placeholder="Matrícula" autocomplete="off"></div>
@@ -253,7 +394,8 @@
         <div class="top-bar">
           <div class="user-info">
             <button id="openSidebarBtn" class="btn-sidebar">☰ Análise Hora</button>
-            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <button id="themeToggle" class="theme-toggle" title="Claro / escuro (tema Padrão)">☀️</button>
+            <button class="theme-pick-btn" title="Trocar tema" aria-label="Trocar tema">🎨</button>
             <div><strong id="userName"></strong> <span id="userRoleBadge"></span></div>
             <button id="toggleSupervisorBtn" class="btn" style="display:none;">🔄 Modo Supervisor</button>
             <button id="searchIconBtn" style="background:transparent; border:none; font-size:24px; cursor:pointer; color:var(--text);">🔍</button>
@@ -579,6 +721,17 @@
       <button class="modal-close" id="closeAgentDetailBtn">✕</button>
       <h2 id="agentDetailTitle">📊 Detalhes do Atendente</h2>
       <div id="agentDetailContent" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  
+  <!-- SELETOR DE TEMAS -->
+  <div id="themeModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeThemeBtn">✕</button>
+      <h2>🎨 Temas</h2>
+      <p class="sub">Escolha a aparência do painel. A escolha fica salva neste dispositivo.</p>
+      <div class="theme-list" id="themeList"></div>
     </div>
   </div>
 
@@ -1542,7 +1695,7 @@
         type: 'bar',
         data: {
           labels: Object.keys(metrics.statusCount),
-          datasets: [{ data: Object.values(metrics.statusCount), backgroundColor: '#0057a0' }]
+          datasets: [{ data: Object.values(metrics.statusCount), backgroundColor: themeChartColors().primary }]
         },
         options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } } }
       });
@@ -1562,7 +1715,7 @@
             data: semDados ? [1] : [totalCria, totalBacklog, totalTransg],
             backgroundColor: semDados ? ['#ccc'] : ['#2ecc71', '#e67e22', '#9b59b6'],
             borderWidth: 2,
-            borderColor: 'rgba(255,255,255,0.6)'
+            borderColor: themeChartColors().sep
           }]
         },
         options: {
@@ -1594,7 +1747,7 @@
           labels,
           datasets: [{
             label: 'Notas por hora', data: contagem,
-            borderColor: '#0057a0', backgroundColor: 'rgba(0,87,160,0.05)',
+            borderColor: themeChartColors().primary, backgroundColor: themeChartColors().soft,
             tension: 0.3, fill: true
           }]
         },
@@ -1799,7 +1952,7 @@
           labels,
           datasets: [{
             label: 'Notas por hora', data: contagem,
-            backgroundColor: 'rgba(0,87,160,0.6)', borderColor: '#0057a0', borderWidth: 1
+            backgroundColor: themeChartColors().mid, borderColor: themeChartColors().primary, borderWidth: 1
           }]
         },
         options: {
@@ -2000,17 +2153,102 @@
     // ============================================================
     // INICIALIZAÇÃO
     // ============================================================
+    // ---------- TEMAS ----------
+    const THEMES = [
+      { id:'default',       name:'Padrão',              desc:'Visual original · claro/escuro pelo botão ☀️/🌙', dark:null,  sw:['#0057a0','#00a651','#e8eef5'] },
+      { id:'sap-signature', name:'SAP Signature',       desc:'Horizon: azul SAP, barra de shell escura',       dark:false, sw:['#0070f2','#1d2d3e','#f5f6f7'] },
+      { id:'sap-evening',   name:'SAP Evening Horizon', desc:'Horizon em modo escuro',                         dark:true,  sw:['#0070f2','#232a31','#12171c'] },
+      { id:'sap-belize',    name:'SAP Belize',          desc:'Fiori 2 clássico: azul acinzentado',             dark:false, sw:['#427cac','#3f5161','#f7f7f7'] },
+      { id:'arise',         name:'Arise',               desc:'Solo Leveling · monarca das sombras',            dark:true,  sw:['#7c3aed','#38bdf8','#05030d'] }
+    ];
+    const LS_THEME = 'theme_neoenergia_id';
+    const LS_DARK  = 'theme_neoenergia';   // claro/escuro do tema Padrão (mantido da versão anterior)
+
+    function cssVar(n){ return getComputedStyle(document.body).getPropertyValue(n).trim(); }
+    function hexToRgba(c, a){
+      const m = /^#([0-9a-f]{6})$/i.exec(c);
+      if (!m) return c;
+      const n = parseInt(m[1], 16);
+      return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+    }
+    function themeChartColors(){
+      const isDefault = (document.body.dataset.theme || 'default') === 'default';
+      const p = isDefault ? '#0057a0' : (cssVar('--primary') || '#0057a0');
+      return {
+        primary: p,
+        soft: hexToRgba(p, 0.05),
+        mid: hexToRgba(p, 0.6),
+        sep: isDefault ? 'rgba(255,255,255,0.6)' : (cssVar('--bg-start') || '#fff')
+      };
+    }
+    function syncChartTheme(){
+      if (!window.Chart) return;
+      const isDefault = (document.body.dataset.theme || 'default') === 'default';
+      const dark = document.body.classList.contains('dark');
+      Chart.defaults.color = isDefault ? '#666' : cssVar('--text-muted');
+      Chart.defaults.borderColor = isDefault ? 'rgba(0,0,0,0.1)' : (dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)');
+      const c = themeChartColors();
+      try {
+        if (statusChart)    { statusChart.data.datasets[0].backgroundColor = c.primary; statusChart.update('none'); }
+        if (hourlyChart)    { Object.assign(hourlyChart.data.datasets[0], { borderColor:c.primary, backgroundColor:c.soft }); hourlyChart.update('none'); }
+        if (hourDetailChart){ Object.assign(hourDetailChart.data.datasets[0], { borderColor:c.primary, backgroundColor:c.mid }); hourDetailChart.update('none'); }
+        if (tipoChart)      { tipoChart.data.datasets[0].borderColor = c.sep; tipoChart.update('none'); }
+      } catch(e) { /* gráficos ainda não criados */ }
+    }
+
+    function ariseFlash(){
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const el = document.createElement('div');
+      el.className = 'arise-flash';
+      el.innerHTML = '<span>ARISE</span>';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    function applyTheme(id, silent){
+      const t = THEMES.find(x => x.id === id) || THEMES[0];
+      document.body.dataset.theme = t.id;
+      const dark = (t.dark === null) ? (localStorage.getItem(LS_DARK) === 'dark') : t.dark;
+      document.body.classList.toggle('dark', dark);
+      const toggle = document.getElementById('themeToggle');
+      toggle.style.display = (t.dark === null) ? '' : 'none';   // claro/escuro só existe no Padrão
+      toggle.innerHTML = dark ? '🌙' : '☀️';
+      localStorage.setItem(LS_THEME, t.id);
+      document.querySelectorAll('.theme-option').forEach(b => b.classList.toggle('active', b.dataset.id === t.id));
+      syncChartTheme();
+      if (t.id === 'arise' && !silent) ariseFlash();
+    }
+
     function initTheme() {
-      const btn = document.getElementById('themeToggle');
-      const isDark = localStorage.getItem('theme_neoenergia') === 'dark';
-      if (isDark) { document.body.classList.add('dark'); btn.innerHTML = '🌙'; }
-      else { btn.innerHTML = '☀️'; }
-      btn.addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        const dark = document.body.classList.contains('dark');
-        btn.innerHTML = dark ? '🌙' : '☀️';
-        localStorage.setItem('theme_neoenergia', dark ? 'dark' : 'light');
+      const toggle = document.getElementById('themeToggle');
+      const modal  = document.getElementById('themeModal');
+      const list   = document.getElementById('themeList');
+
+      list.innerHTML = THEMES.map(t => `
+        <button class="theme-option" data-id="${t.id}">
+          <span class="theme-swatch">${t.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>
+          <span><div class="t-name">${t.name}</div><div class="t-desc">${t.desc}</div></span>
+          <span class="t-check">✓</span>
+        </button>`).join('');
+
+      list.addEventListener('click', (e) => {
+        const b = e.target.closest('.theme-option');
+        if (!b) return;
+        applyTheme(b.dataset.id);
+        modal.style.display = 'none';
       });
+      document.querySelectorAll('.theme-pick-btn').forEach(btn => btn.addEventListener('click', () => modal.style.display = 'flex'));
+      document.getElementById('closeThemeBtn').addEventListener('click', () => modal.style.display = 'none');
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+      toggle.addEventListener('click', () => {
+        if (document.body.dataset.theme !== 'default') return;
+        const dark = !document.body.classList.contains('dark');
+        localStorage.setItem(LS_DARK, dark ? 'dark' : 'light');
+        applyTheme('default', true);
+      });
+
+      applyTheme(localStorage.getItem(LS_THEME) || 'default', true);
     }
 
     function initEvents() {
